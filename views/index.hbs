@@ -1,10 +1,109 @@
-<h1>{{title}}</h1>
-{{#each users}}
-    <div>
-        <h2>{{this.name}}</h2>
-        <p>Genre: {{this.genre}}</p>
-        <p>Mood: {{this.mood}}</p>
+<section class="hero">
+  <h1>📺 TV Recommendations</h1>
+  <p>Share the shows you love and why.Browse by genre and find your next favorite show.</p>
+</section>
 
-        <p> hello</p>
-    </div>
-{{/each}}
+<!-- FORM: add a new show -->
+<form action="/" method="POST" class="add-form">
+  <h2>Add a show</h2>
+
+  <label>
+    TV name:
+    <input name="name" required />
+  </label>
+
+  <label>
+    Genre:
+    <select name="genre" required>
+      <option value="" disabled selected>Pick a genre…</option>
+      <option value="Comedy">Comedy</option>
+      <option value="Drama">Drama</option>
+      <option value="Sci-Fi">Sci-Fi</option>
+      <option value="Fantasy">Fantasy</option>
+      <option value="Thriller">Thriller</option>
+      <option value="Romance">Romance</option>
+      <option value="Animation">Animation</option>
+      <option value="Other">Other</option>
+    </select>
+  </label>
+
+  <label>
+    Rating:
+    <select name="rating">
+      <option value="0">No rating</option>
+      <option value="5">★★★★★</option>
+      <option value="4">★★★★☆</option>
+      <option value="3">★★★☆☆</option>
+      <option value="2">★★☆☆☆</option>
+      <option value="1">★☆☆☆☆</option>
+    </select>
+  </label>
+
+  <label>
+    Comment:
+    <textarea name="mood" rows="3" required></textarea>
+  </label>
+
+  <button type="submit">Post</button>
+</form>
+
+<!-- FILTER + SORT -->
+<form method="GET" action="/" class="controls">
+  <label>
+    Genre:
+    <select name="genre">
+      <option value="All" {{#if (eq selectedGenre "All")}}selected{{/if}}>All</option>
+      {{#each genres}}
+        <option value="{{this}}" {{#if (eq this ../selectedGenre)}}selected{{/if}}>{{this}}</option>
+      {{/each}}
+    </select>
+  </label>
+
+  <label>
+    Sort:
+    <select name="sort">
+      <option value="newest" {{#if (eq selectedSort "newest")}}selected{{/if}}>Newest</option>
+      <option value="az"     {{#if (eq selectedSort "az")}}selected{{/if}}>A – Z</option>
+    </select>
+  </label>
+
+  <button type="submit">Apply</button>
+</form>
+<!-- list of entries -->
+<div class="comments">
+  {{#each users}}
+    <article class="comment">
+
+      <!-- Title + genre badge -->
+      <header class="comment-header">
+        <h2>{{this.name}}</h2>
+        <span class="genre-badge">{{this.genre}}</span>
+      </header>
+
+      <!-- Rating -->
+      <p class="rating">
+        <span class="stars">
+          {{#times 5}}
+            <span class="star {{#if (lte this ../this.rating)}}filled{{/if}}">★</span>
+          {{/times}}
+        </span>
+        <span class="rating-number">({{this.rating}}/5)</span>
+      </p>
+
+      <!-- Comment -->
+      <p class="mood">{{this.mood}}</p>
+
+      <!-- Like button -->
+      <footer class="comment-footer">
+        <form action="/{{this._id}}/like" method="POST" class="like-form">
+          <button type="submit" class="like-btn" title="Like">♥</button>
+        </form>
+        <span class="like-count">
+          {{this.likes}} {{#if (eq this.likes 1)}}like{{else}}likes{{/if}}
+        </span>
+      </footer>
+
+    </article>
+  {{/each}}
+</div>
+
