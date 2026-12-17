@@ -36,5 +36,7 @@ https://www.geeksforgeeks.org/mongodb/mongodb-cheat-sheet/
 ## Future Enhancements
 
 - List any features you would’ve liked to add if given more time
-Maybe i will add some different for the different genre.
+- Maybe i will add some different color for the different genre.
+- maybe add some GSAP animation to the word
+
 
