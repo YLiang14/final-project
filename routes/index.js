@@ -11,16 +11,19 @@ router.get('/', async function (req, res, next) {
 
     let query;
     if (genre && genre !== 'All') {
+      // "find genre exactly equal to <genre>"
       query = Users.find({ genre: genre });
     } else {
       query = Users.find({});
     }
 
     if (sort === 'az') {
+      // A–Z — alphabetical by show name, ignore case
       query = query
         .collation({ locale: 'en', strength: 1 })
-        .sort({ name: 1 });
+        .sort({ name: 1 }); 
     } else {
+      // Newest — most recently added first
       query = query.sort({ createdAt: -1 });
     }
 

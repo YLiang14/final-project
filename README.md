@@ -2,7 +2,7 @@
 
 ## Live Demo
 
-- Include a link to the live version of the project hosted on Render.
+- Include a link to the live version of the project hosted on Render.https://final-project-1-i5pj.onrender.com
 
 ## Project Overview
 
@@ -30,6 +30,7 @@ post/ entries/:id/like -like an entry (increment like)
 - Acknowledge any resources, tutorials, or references you used to help complete the project.
 https://getcssscan.com/css-box-shadow-examples- shadow
 https://www.youtube.com/watch?v=ErtiCYfoVhA star picking and number 
+https://www.geeksforgeeks.org/mongodb/mongodb-cheat-sheet/
 
 
 ## Future Enhancements
