@@ -11,7 +11,7 @@ router.get('/', async function (req, res, next) {
 
     let query;
     if (genre && genre !== 'All') {
-      // "find genre exactly equal to <genre>"
+      // find genre exactly equal to <genre>
       query = Users.find({ genre: genre });
     } else {
       query = Users.find({});
